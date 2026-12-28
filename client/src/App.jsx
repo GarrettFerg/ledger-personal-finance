@@ -5,7 +5,7 @@ import IncomeVsExpenses from "./Variance.jsx";
 
 const TABS = [
   { id: "spending", label: "Spending", glyph: "◎" },
-  { id: "cashflow", label: "Cash Flow", glyph: "↕" },
+  { id: "variance", label: "Income vs Expenses", shortLabel: "Income vs Exp", glyph: "↕" },
   { id: "networth", label: "Net Worth", glyph: "◆" },
   { id: "accounts", label: "Accounts", glyph: "☰" },
 ];
@@ -166,16 +166,17 @@ export default function App() {
         )}
         <TabErrorBoundary resetKey={tab}>
           {tab === "spending" && <SpendingView showTargets={showTargets} onToggleTargets={toggleTargets} />}
-          {tab === "cashflow" && <CashFlowView showTargets={showTargets} />}
+          {tab === "variance" && <IncomeVsExpensesView showTargets={showTargets} onToggleTargets={toggleTargets} />}
           {tab === "networth" && <NetWorthView onOpenAccounts={() => setTab("accounts")} showTargets={showTargets} />}
           {tab === "accounts" && <AccountsView isDemo={user.isDemo} showTargets={showTargets} onToggleTargets={toggleTargets} />}
         </TabErrorBoundary>
       </div>
       <nav className="bottom-nav">
         {TABS.map((item) => (
-          <button key={item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}>
+          <button key={item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)} aria-label={item.label}>
             <span className="glyph">{item.glyph}</span>
-            {item.label}
+            {item.shortLabel ? <span className="nav-label-long">{item.label}</span> : item.label}
+            {item.shortLabel && <span className="nav-label-short" aria-hidden="true">{item.shortLabel}</span>}
           </button>
         ))}
       </nav>
@@ -373,14 +374,11 @@ function SpendingView({ showTargets = true, onToggleTargets = () => {} }) {
       <div className="pills">
         <button className={`pill ${period === "month" ? "active" : ""}`} onClick={() => setPeriod("month")}>This Month</button>
         <button className={`pill ${period === "ytd" ? "active" : ""}`} onClick={() => setPeriod("ytd")}>Calendar YTD</button>
-        <button className={`pill ${period === "variance" ? "active" : ""}`} onClick={() => setPeriod("variance")}>Income vs Expenses</button>
       </div>
       <BudgetTargetsToggle showTargets={showTargets} onToggleTargets={onToggleTargets} />
 
       {mergeNotice && <div className="toast-success merge-notice" role="status">{mergeNotice}</div>}
 
-      {period === "variance" && <IncomeVsExpenses categories={categories} CategorySheet={CategorySheet} showTargets={showTargets} />}
-      {period !== "variance" && <>
 
       <section className="card">
         <div className="row-between">
@@ -568,7 +566,6 @@ function SpendingView({ showTargets = true, onToggleTargets = () => {} }) {
           onIgnore={async () => { const tx = picker; setPicker(null); await ignoreTx(tx); }}
         />
       )}
-      </>}
     </div>
   );
 }
@@ -685,6 +682,25 @@ export function CategorySheet({ tx, categories, onClose, onSaved, onIgnore }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function IncomeVsExpensesView({ showTargets = true, onToggleTargets = () => {} }) {
+  const [categories, setCategories] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    api("/api/categories")
+      .then((cats) => setCategories(cats.categories))
+      .catch((err) => setError(err.message));
+  }, []);
+
+  return (
+    <div className="page">
+      <BudgetTargetsToggle showTargets={showTargets} onToggleTargets={onToggleTargets} />
+      {error && <div className="error banner-error" role="alert">{error}</div>}
+      <IncomeVsExpenses categories={categories} CategorySheet={CategorySheet} showTargets={showTargets} />
     </div>
   );
 }
