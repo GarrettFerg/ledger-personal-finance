@@ -636,9 +636,46 @@ export function createApp({ db, encryptionKey, fetchImpl = fetch, serveStatic = 
       LIMIT 40
     `).all(req.user.id);
 
+    // Donut summary for the Spending screen: Income / Savings / Essentials / Discretionary.
+    const donutFactor = period === "ytd" ? now.getMonth() + 1 : 1;
+    const allCategories = categoriesFor(req.user.id);
+    const incomeTxs = db.prepare(`
+      SELECT transactions.amount, transactions.category_id, categories.kind AS category_kind
+      FROM transactions
+      LEFT JOIN categories ON categories.id = transactions.category_id
+      WHERE transactions.user_id = ? AND transactions.is_business = 0 AND transactions.ignored = 0
+        AND transactions.date >= ? AND transactions.date <= ?
+        AND (categories.kind = 'income' OR (transactions.category_id IS NULL AND transactions.amount < 0))
+    `).all(req.user.id, bounds.start, bounds.end);
+    const incomeActual = incomeTxs.reduce((sum, tx) => sum + -tx.amount, 0);
+    const incomeTarget = allCategories
+      .filter((category) => category.kind === "income")
+      .reduce((sum, category) => sum + (Number(category.monthly_budget) || 0), 0) * donutFactor;
+    const bucket = (group) => {
+      const rows = groups[group] || [];
+      return {
+        planned: rows.reduce((sum, row) => sum + (Number(row.budget) || 0), 0),
+        spent: rows.reduce((sum, row) => sum + (Number(row.spent) || 0), 0),
+      };
+    };
+    const uncategorizedSpent = uncategorized.reduce((sum, tx) => sum + tx.amount, 0);
+    const essentialBucket = bucket("essential");
+    const discretionaryBucket = bucket("discretionary");
+    discretionaryBucket.spent += uncategorizedSpent;
+    const savingsBucket = bucket("savings");
+    const savingsCategories = allCategories.filter((category) => category.kind === "expense" && category.group_name === "savings");
+    const donut = {
+      monthFactor: donutFactor,
+      income: { actual: incomeActual, target: incomeTarget },
+      essentials: essentialBucket,
+      discretionary: discretionaryBucket,
+      savings: { ...savingsBucket, categoryCount: savingsCategories.length },
+    };
+
     res.json({
       period,
       bounds,
+      donut,
       totalSpent,
       totalBudget,
       projected,

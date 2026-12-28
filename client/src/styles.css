@@ -659,3 +659,26 @@ button.amount-tap {
 .refresh-sheet-option strong { font-size: 15px; }
 .refresh-sheet-option small { font-size: 12px; color: #6b7280; line-height: 1.35; }
 .refresh-sheet-option .refresh-sheet-count { color: #06603f; font-weight: 650; }
+
+/* Spending donut card */
+.donut-card { display: flex; flex-direction: column; align-items: stretch; padding-top: 18px; overflow: hidden; }
+.donut-wrap { position: relative; width: min(196px, 60vw); aspect-ratio: 1; margin: 0 auto; }
+.donut-svg { width: 100%; height: 100%; display: block; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.donut-center-label { color: #8a9a95; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.donut-center-value { color: #4b5b57; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.donut-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border-bottom: 1px solid var(--line); }
+.donut-tab { border: 0; background: transparent; padding: 10px 4px 12px; color: #8a9a95; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.donut-tab.active { color: var(--ink); font-weight: 800; border-bottom-color: var(--ink); }
+.donut-rows { display: flex; flex-direction: column; }
+.donut-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.donut-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.donut-bucket { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 8px; border-radius: 99px; font-weight: 700; font-size: 15px; }
+.donut-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.donut-amount { font-weight: 600; color: #3f4f4b; white-space: nowrap; }
+.donut-pct { color: #8a9a95; font-weight: 500; }
+.bucket-label { display: inline-block; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+.bucket-essential { background: #ede9fe; color: #6d28d9; }
+.bucket-discretionary { background: #ffedd5; color: #c2410c; }
+.bucket-savings { background: #e0f2fe; color: #0369a1; }
+.group-cards .bucket-label { padding: 2px 6px; }

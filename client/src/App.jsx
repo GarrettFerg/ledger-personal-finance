@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api, clearSessionToken, money, moneyExact } from "./api.js";
 import NetWorthSections from "./NetWorth.jsx";
 import IncomeVsExpenses from "./Variance.jsx";
+import SpendingDonut from "./SpendingDonut.jsx";
 
 const TABS = [
   { id: "spending", label: "Spending", glyph: "◎" },
@@ -377,6 +378,8 @@ function SpendingView({ showTargets = true, onToggleTargets = () => {} }) {
       </div>
       <BudgetTargetsToggle showTargets={showTargets} onToggleTargets={onToggleTargets} />
 
+      {data.donut && <SpendingDonut donut={data.donut} showTargets={showTargets} />}
+
       {mergeNotice && <div className="toast-success merge-notice" role="status">{mergeNotice}</div>}
 
 
@@ -396,7 +399,7 @@ function SpendingView({ showTargets = true, onToggleTargets = () => {} }) {
       <div className="group-cards">
         {["essential", "discretionary", "savings"].map((group) => (
           <div className="card" key={group}>
-            <div className="muted small">{GROUP_LABEL[group]}</div>
+            <div className={"muted small bucket-label bucket-" + group}>{GROUP_LABEL[group]}</div>
             <div className="stat"><div className="value sm amt-expense">{money(data.groupTotals[group] || 0)}</div></div>
           </div>
         ))}
@@ -432,7 +435,7 @@ function SpendingView({ showTargets = true, onToggleTargets = () => {} }) {
 
       {["essential", "discretionary", "savings"].map((group) => (
         <section key={group}>
-          <div className="group-title"><span>{GROUP_LABEL[group]}</span><span className="amt-expense">{money((data.groups[group] || []).reduce((sum, row) => sum + row.spent, 0))}</span></div>
+          <div className="group-title"><span className={"bucket-label bucket-" + group}>{GROUP_LABEL[group]}</span><span className="amt-expense">{money((data.groups[group] || []).reduce((sum, row) => sum + row.spent, 0))}</span></div>
           <div className="card">
             {(data.groups[group] || []).map((category) => {
               const pct = category.budget > 0 ? Math.min(100, (category.spent / category.budget) * 100) : 0;
