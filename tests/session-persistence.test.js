@@ -204,5 +204,5 @@ test("client keeps the session token in localStorage and sends it as a Bearer he
   assert.match(api, /error\.network = true/);
   assert.match(appSrc, /err\.status === 401/);
   assert.doesNotMatch(appSrc, /\.catch\(\(\) => setUser\(null\)\)/);
-  assert.match(fs.readFileSync(path.join(root, "client/public/sw.js"), "utf8"), /ledger-shell-v22/);
+  assert.match(fs.readFileSync(path.join(root, "client/public/sw.js"), "utf8"), /ledger-shell-v23/);
 });

@@ -259,10 +259,10 @@ export default function IncomeVsExpenses({ categories, CategorySheet, showTarget
       )}
 
       {data && (
-        <VarianceTable title="Expenses by Category" rows={data.expenses} kind="expense" totals={summary.totalExpenses} totalLabel="Total Expenses" openKey={openKey} setOpenKey={setOpenKey} onPick={setPicker} onSaved={load} showTargets={showTargets} />
+        <VarianceTable title="Income by Category" rows={data.income} kind="income" totals={summary.totalIncome} totalLabel="Total Income" openKey={openKey} setOpenKey={setOpenKey} onPick={setPicker} onSaved={load} showTargets={showTargets} />
       )}
       {data && (
-        <VarianceTable title="Income by Category" rows={data.income} kind="income" totals={summary.totalIncome} totalLabel="Total Income" openKey={openKey} setOpenKey={setOpenKey} onPick={setPicker} onSaved={load} showTargets={showTargets} />
+        <VarianceTable title="Expenses by Category" rows={data.expenses} kind="expense" totals={summary.totalExpenses} totalLabel="Total Expenses" openKey={openKey} setOpenKey={setOpenKey} onPick={setPicker} onSaved={load} showTargets={showTargets} />
       )}
 
       {toast && (
