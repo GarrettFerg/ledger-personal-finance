@@ -1,0 +1,13 @@
+node_modules
+dist
+data
+.git
+*.sqlite
+.env
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.env*
+.encryption_key
+encryption.key
+*.log
