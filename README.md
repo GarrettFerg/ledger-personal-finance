@@ -4,17 +4,17 @@
 
 When you deploy your own copy, Ledger runs in **your own Railway account** with **your own database**. Nobody else, including the person who shared this link, can see your data.
 
+**Deploy your own private copy:** [https://railway.com/template/ledger-public-template-source](https://railway.com/template/ledger-public-template-source)
+
 <p align="center">
-  <a href="https://railway.com/new/github/GarrettFerg/ledger-personal-finance"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40"></a>
+  <a href="https://railway.com/template/ledger-public-template-source"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40"></a>
 </p>
 
 ## Set up your own copy (3 steps)
 
-1. **Deploy.** Tap **Deploy on Railway** above and sign in to Railway (a free or trial account works). Railway builds Ledger from this repository.
-2. **Open your private URL.** When the deploy finishes, open the service's **Settings → Networking** and click **Generate Domain** if a domain was not created automatically. That `https://…up.railway.app` address is your own private Ledger.
-3. **Sign up.** Open the URL, create your login with your email and a password, and you're in. On a phone, use **Add to Home Screen** to install it like an app.
-
-**Keep your data:** in the Railway project, right-click the Ledger service (or open its settings) and attach a **Volume mounted at `/data`**. Without a volume, data is wiped whenever the app redeploys.
+1. **Click Deploy.** Open the link above and tap **Deploy Now**.
+2. **Connect or sign in to your Railway account.** A free or trial account works. Railway creates Ledger in your own account, with a persistent volume at `/data` (so your data and the app's auto-generated encryption key survive redeploys) and a public HTTPS address. There is nothing to configure.
+3. **Open your private app link and create your account.** When the deploy finishes, open the `https://…up.railway.app` address shown on the Ledger service, then sign up with your email and a password. On a phone, use **Add to Home Screen** to install it like an app.
 
 Then, optionally, connect your data:
 
