@@ -18,4 +18,4 @@ COPY --from=build /app/server ./server
 COPY --from=build /app/dist ./dist
 RUN mkdir -p /data
 EXPOSE 3000
-CMD ["node", "server/index.js"]
+CMD ["env", "PORT=3000", "node", "server/index.js"]
