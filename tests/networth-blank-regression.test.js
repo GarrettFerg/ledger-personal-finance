@@ -32,7 +32,7 @@ test("tab content is wrapped in an error boundary and sw cache is v19", () => {
   const app = readSrc("client/src/App.jsx");
   assert.match(app, /class TabErrorBoundary extends React\.Component/);
   assert.match(app, /<TabErrorBoundary resetKey=\{tab\}>[\s\S]*tab === "networth"[\s\S]*<\/TabErrorBoundary>/);
-  assert.match(readSrc("client/public/sw.js"), /ledger-shell-v24/);
+  assert.match(readSrc("client/public/sw.js"), /ledger-shell-v25/);
 });
 
 const chromePath = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => fs.existsSync(p));

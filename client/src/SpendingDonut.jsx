@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { money } from "./api.js";
-import { DONUT_MODES, buildDonutBuckets, donutView } from "./spendingDonut.js";
+import { DONUT_MODES, buildDonutBuckets, defaultDonutMode, donutView } from "./spendingDonut.js";
 
 function DonutRing({ slices }) {
   const size = 220;
@@ -38,10 +38,10 @@ function DonutRing({ slices }) {
 }
 
 export default function SpendingDonut({ donut, showTargets = true }) {
-  const [mode, setMode] = useState(showTargets ? "planned" : "spent");
+  const [mode, setMode] = useState(defaultDonutMode(showTargets));
   const [touched, setTouched] = useState(false);
   useEffect(() => {
-    if (!touched) setMode(showTargets ? "planned" : "spent");
+    if (!touched) setMode(defaultDonutMode(showTargets));
   }, [showTargets, touched]);
 
   const rows = useMemo(() => buildDonutBuckets(donut), [donut]);
@@ -57,7 +57,7 @@ export default function SpendingDonut({ donut, showTargets = true }) {
           <div className="donut-center-value">{money(Math.round(view.center))}</div>
         </div>
       </div>
-      <div className="donut-tabs" role="tablist" aria-label="Planned, spent, or remaining">
+      <div className="donut-tabs" role="tablist" aria-label="Actual, planned, spent, or remaining">
         {DONUT_MODES.map((item) => (
           <button
             key={item.key}

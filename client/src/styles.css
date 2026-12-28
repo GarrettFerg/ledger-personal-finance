@@ -667,9 +667,16 @@ button.amount-tap {
 .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
 .donut-center-label { color: #8a9a95; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .donut-center-value { color: #4b5b57; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-.donut-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border-bottom: 1px solid var(--line); }
+.donut-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; border-bottom: 1px solid var(--line); }
 .donut-tab { border: 0; background: transparent; padding: 10px 4px 12px; color: #8a9a95; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
 .donut-tab.active { color: var(--ink); font-weight: 800; border-bottom-color: var(--ink); }
+.donut-tab { white-space: nowrap; min-height: 44px; }
+@media (max-width: 480px) {
+  .donut-tab { font-size: 11.5px; letter-spacing: 0.04em; padding-left: 2px; padding-right: 2px; }
+}
+@media (max-width: 360px) {
+  .donut-tab { font-size: 10.5px; letter-spacing: 0.02em; }
+}
 .donut-rows { display: flex; flex-direction: column; }
 .donut-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
 .donut-row:last-child { border-bottom: 0; padding-bottom: 4px; }
